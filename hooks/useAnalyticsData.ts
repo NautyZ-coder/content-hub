@@ -109,17 +109,23 @@ export function useAnalyticsData(dateRange: DateRange) {
       a.date.localeCompare(b.date)
     )
 
-    // Série engagement par plateforme par date
-    const engMap = new Map<string, ChartDataPoint>()
+    // Série engagement par plateforme par date (moyenne si plusieurs entrées)
+    const engAccum = new Map<string, { ig: number[]; li: number[] }>()
     for (const d of currentData) {
-      const pt: ChartDataPoint = engMap.get(d.date) ?? { date: d.date }
-      if (d.platform === "instagram") pt.instagram = d.engagementRate
-      else pt.linkedin = d.engagementRate
-      engMap.set(d.date, pt)
+      const acc = engAccum.get(d.date) ?? { ig: [], li: [] }
+      if (d.platform === "instagram") acc.ig.push(d.engagementRate)
+      else acc.li.push(d.engagementRate)
+      engAccum.set(d.date, acc)
     }
-    const engagementSeries = Array.from(engMap.values()).sort((a, b) =>
-      a.date.localeCompare(b.date)
-    )
+    const avg = (arr: number[]) =>
+      arr.length === 0 ? undefined : parseFloat((arr.reduce((s, v) => s + v, 0) / arr.length).toFixed(1))
+    const engagementSeries: ChartDataPoint[] = Array.from(engAccum.entries())
+      .sort(([a], [b]) => a.localeCompare(b))
+      .map(([date, { ig, li }]) => ({
+        date,
+        ...(ig.length > 0 ? { instagram: avg(ig) } : {}),
+        ...(li.length > 0 ? { linkedin: avg(li) } : {}),
+      }))
 
     // Série abonnés cumulatifs
     const follMap = new Map<string, number>()
