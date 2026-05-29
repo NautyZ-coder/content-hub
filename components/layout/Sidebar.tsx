@@ -8,6 +8,7 @@ import {
   Newspaper,
   ChevronLeft,
   ChevronRight,
+  Share2,
 } from "lucide-react"
 import { SidebarItem } from "./SidebarItem"
 import { useSidebar } from "@/context/SidebarContext"
@@ -19,6 +20,7 @@ const navItems = [
   { href: "/calendar", label: "Content Calendar", icon: CalendarDays },
   { href: "/competitors", label: "Competitor Tracker", icon: Users },
   { href: "/news", label: "News Consolidator", icon: Newspaper },
+  { href: "/linkedin", label: "LinkedIn", icon: Share2 },
 ]
 
 export function Sidebar() {
