@@ -1,5 +1,5 @@
 import { DashboardLayout } from "@/components/layout/DashboardLayout"
-import { StatCard } from "@/components/shared/StatCard"
+import { StatCard } from "@/components/instagram/StatCard"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
 import { instagramStats, recentPosts, scheduledPosts } from "@/lib/mock-data"

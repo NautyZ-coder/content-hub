@@ -1,36 +1,64 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Content Hub
 
-## Getting Started
+Personal social media content management dashboard built with Next.js.
 
-First, run the development server:
+## Features
+
+| Page | Description |
+|---|---|
+| **Instagram** | Account stats, recent posts, scheduled posts |
+| **LinkedIn** | Kanban board — Backlog / Drafts / Scheduled / Published |
+| **Analytics** | Recharts line & bar charts, date range picker, KPIs with period-over-period deltas |
+| **Calendar** | Monthly editorial calendar, platform filter, day detail panel |
+| **Competitors** | Competitor tracking table |
+| **News** | Content industry news feed |
+
+## Stack
+
+- [Next.js 16](https://nextjs.org/) — App Router
+- [React 19](https://react.dev/)
+- [TypeScript 5](https://www.typescriptlang.org/)
+- [Tailwind CSS v4](https://tailwindcss.com/)
+- [shadcn/ui](https://ui.shadcn.com/) — UI components
+- [Recharts](https://recharts.org/) — data visualizations
+- [Lucide React](https://lucide.dev/) — icons
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Project structure
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```
+app/                    # Next.js App Router pages
+components/
+  analytics/            # Analytics page components
+  calendar/             # Calendar page components
+  instagram/            # Instagram page components
+  layout/               # Shell: Sidebar, Header, DashboardLayout
+  linkedin/             # LinkedIn kanban components
+  ui/                   # shadcn/ui primitives
+context/                # React contexts (SidebarContext)
+hooks/                  # Data hooks (useAnalyticsData, useCalendarData)
+lib/
+  mock/                 # Mock data split by domain
+  mock-data.ts          # Barrel re-export
+  utils.ts              # cn() helper
+```
 
-## Learn More
+## Data
 
-To learn more about Next.js, take a look at the following resources:
+All data is currently mocked (`lib/mock/`). Each domain has its own file:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `instagram.ts` — account stats and posts
+- `linkedin.ts` — kanban posts
+- `analytics.ts` — time series and top posts (365 days, deterministic)
+- `calendar.ts` — editorial calendar posts (3 months)
+- `competitors.ts` — competitor accounts and news articles
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+To connect real data, replace the relevant hook (`hooks/useAnalyticsData.ts`, `hooks/useCalendarData.ts`) with API calls — components don't need to change.

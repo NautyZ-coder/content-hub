@@ -40,6 +40,10 @@ yarn-error.log*
 *.tsbuildinfo
 next-env.d.ts
 
+# AI tooling config (internal)
+CLAUDE.md
+AGENTS.md
+
 # internal planning docs (contain local paths)
 docs/
 
