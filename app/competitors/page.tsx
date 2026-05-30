@@ -19,7 +19,7 @@ export default function CompetitorsPage() {
           <p className="text-sm text-zinc-400">Surveille les performances de tes concurrents Instagram.</p>
         </div>
 
-        <div className="bg-[#1a1a1a] border border-zinc-800 rounded-lg overflow-hidden">
+        <div className="bg-surface-card border border-zinc-800 rounded-lg overflow-hidden">
           <table className="w-full">
             <thead>
               <tr className="border-b border-zinc-800">

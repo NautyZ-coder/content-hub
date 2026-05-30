@@ -30,7 +30,7 @@ export function EngagementChart({ data }: EngagementChartProps) {
   const step = Math.max(1, Math.floor(data.length / Math.min(data.length, 7)))
   const ticks = data.filter((_, i) => i % step === 0).map((d) => d.date)
   return (
-    <div className="bg-[#1a1a1a] border border-zinc-800 rounded-lg p-4">
+    <div className="bg-surface-card border border-zinc-800 rounded-lg p-4">
       <p className="text-sm font-medium text-zinc-200 mb-4">Engagement par plateforme</p>
       <ResponsiveContainer width="100%" height={220}>
         <BarChart data={data} margin={{ top: 4, right: 8, left: 0, bottom: 0 }} barSize={6}>

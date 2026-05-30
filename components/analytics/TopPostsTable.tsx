@@ -16,7 +16,7 @@ function formatK(n: number): string {
 
 export function TopPostsTable({ posts }: TopPostsTableProps) {
   return (
-    <div className="bg-[#1a1a1a] border border-zinc-800 rounded-lg overflow-hidden">
+    <div className="bg-surface-card border border-zinc-800 rounded-lg overflow-hidden">
       <div className="px-4 py-3 border-b border-zinc-800">
         <p className="text-sm font-medium text-white">Top posts</p>
         <p className="text-xs text-zinc-500 mt-0.5">Classés par impressions sur la période</p>

@@ -10,7 +10,7 @@ type DashboardLayoutProps = {
 export function DashboardLayout({ title, children }: DashboardLayoutProps) {
   return (
     <TooltipProvider>
-      <div className="flex h-screen bg-[#0f0f0f] overflow-hidden">
+      <div className="flex h-screen bg-surface-page overflow-hidden">
         <Sidebar />
         <div className="flex flex-col flex-1 overflow-hidden">
           <Header title={title} />

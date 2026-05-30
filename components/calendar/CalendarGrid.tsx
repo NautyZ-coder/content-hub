@@ -22,7 +22,7 @@ export function CalendarGrid({ year, month, dayPosts, selectedDay, onSelectDay }
   const daysInMonth = new Date(year, month + 1, 0).getDate()
 
   return (
-    <div className="bg-[#1a1a1a] border border-zinc-800 rounded-lg p-3">
+    <div className="bg-surface-card border border-zinc-800 rounded-lg p-3">
       <div className="grid grid-cols-7 gap-1 mb-2">
         {DAYS_OF_WEEK.map((d) => (
           <div key={d} className="text-xs text-zinc-500 text-center py-1 font-medium">

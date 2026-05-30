@@ -64,7 +64,7 @@ export function PostModal({ open, onClose, onAdd }: PostModalProps) {
 
   return (
     <Dialog open={open} onOpenChange={(v) => !v && handleClose()}>
-      <DialogContent className="bg-[#1a1a1a] border-zinc-800 text-white sm:max-w-md">
+      <DialogContent className="bg-surface-card border-zinc-800 text-white sm:max-w-md">
         <DialogHeader>
           <DialogTitle className="text-white text-base">Nouvelle idée</DialogTitle>
         </DialogHeader>

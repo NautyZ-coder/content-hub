@@ -21,7 +21,7 @@ export function StatCard({ label, value, trend, trendLabel }: StatCardProps) {
   const TrendIcon = config?.icon
 
   return (
-    <Card className="bg-[#1a1a1a] border-zinc-800">
+    <Card className="bg-surface-card border-zinc-800">
       <CardContent className="pt-6">
         <p className="text-xs font-medium text-zinc-400 mb-1">{label}</p>
         <p className="text-2xl font-semibold text-white">{value}</p>

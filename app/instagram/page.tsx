@@ -23,7 +23,7 @@ export default function InstagramPage() {
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <Card className="bg-[#1a1a1a] border-zinc-800">
+          <Card className="bg-surface-card border-zinc-800">
             <CardHeader>
               <CardTitle className="text-white text-base">Posts récents</CardTitle>
             </CardHeader>
@@ -44,7 +44,7 @@ export default function InstagramPage() {
             </CardContent>
           </Card>
 
-          <Card className="bg-[#1a1a1a] border-zinc-800">
+          <Card className="bg-surface-card border-zinc-800">
             <CardHeader>
               <CardTitle className="text-white text-base">Posts planifiés</CardTitle>
             </CardHeader>

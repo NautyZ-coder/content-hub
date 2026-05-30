@@ -21,7 +21,7 @@ export default function NewsPage() {
 
         <div className="space-y-3">
           {newsArticles.map((article) => (
-            <div key={article.id} className="bg-[#1a1a1a] border border-zinc-800 rounded-lg p-4">
+            <div key={article.id} className="bg-surface-card border border-zinc-800 rounded-lg p-4">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium text-white mb-1">{article.title}</p>

@@ -39,7 +39,7 @@ export function DayPanel({ day, month, year, posts, onClose }: DayPanelProps) {
   })
 
   return (
-    <div className="w-72 shrink-0 bg-[#141414] border-l border-zinc-800 flex flex-col h-full overflow-hidden">
+    <div className="w-72 shrink-0 bg-surface-sidebar border-l border-zinc-800 flex flex-col h-full overflow-hidden">
       <div className="flex items-start justify-between gap-2 px-4 py-3 border-b border-zinc-800 shrink-0">
         <p className="text-sm font-medium text-white capitalize leading-snug">{dateLabel}</p>
         <button

@@ -20,7 +20,7 @@ export function KpiCard({ label, value, delta, deltaLabel }: KpiCardProps) {
   const sign = isUp ? "+" : ""
 
   return (
-    <div className="bg-[#1a1a1a] border border-zinc-800 rounded-lg p-4">
+    <div className="bg-surface-card border border-zinc-800 rounded-lg p-4">
       <p className="text-xs font-medium text-zinc-400 mb-2">{label}</p>
       <p className="text-2xl font-semibold text-white tabular-nums">{value}</p>
       <div className={cn("flex items-center gap-1 mt-2 text-xs", trendColor)}>

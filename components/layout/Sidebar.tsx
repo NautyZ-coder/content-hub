@@ -29,7 +29,7 @@ export function Sidebar() {
   return (
     <aside
       className={cn(
-        "flex flex-col bg-[#141414] border-r border-zinc-800 transition-all duration-300 shrink-0",
+        "flex flex-col bg-surface-sidebar border-r border-zinc-800 transition-all duration-300 shrink-0",
         isCollapsed ? "w-16" : "w-60"
       )}
     >
