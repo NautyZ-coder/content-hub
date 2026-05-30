@@ -1,28 +1,52 @@
+"use client"
+
+import { useState } from "react"
 import { DashboardLayout } from "@/components/layout/DashboardLayout"
-import { StatCard } from "@/components/shared/StatCard"
-import { ChartPlaceholder } from "@/components/shared/ChartPlaceholder"
-import { analyticsStats, impressionsData, contentTypeData } from "@/lib/mock-data"
+import { DateRangePicker } from "@/components/analytics/DateRangePicker"
+import { KpiGrid } from "@/components/analytics/KpiGrid"
+import { ImpressionsChart } from "@/components/analytics/ImpressionsChart"
+import { EngagementChart } from "@/components/analytics/EngagementChart"
+import { SubscriberGrowthChart } from "@/components/analytics/SubscriberGrowthChart"
+import { TopPostsTable } from "@/components/analytics/TopPostsTable"
+import { useAnalyticsData } from "@/hooks/useAnalyticsData"
+import type { DateRange } from "@/hooks/useAnalyticsData"
+
+function getDefaultRange(): DateRange {
+  const to = new Date().toISOString().split("T")[0]
+  const from = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000)
+    .toISOString()
+    .split("T")[0]
+  return { from, to }
+}
 
 export default function AnalyticsPage() {
+  const [dateRange, setDateRange] = useState<DateRange>(getDefaultRange())
+  const { kpis, impressionsSeries, engagementSeries, subscriberSeries, topPosts } =
+    useAnalyticsData(dateRange)
+
   return (
     <DashboardLayout title="Analytics">
       <div className="space-y-6">
-        <div>
-          <h2 className="text-xl font-semibold text-white mb-1">Performance</h2>
-          <p className="text-sm text-zinc-400">Suivi de tes métriques clés sur les 30 derniers jours.</p>
+        <div className="flex items-start justify-between gap-4 flex-wrap">
+          <div>
+            <h2 className="text-xl font-semibold text-white mb-1">Performance</h2>
+            <p className="text-sm text-zinc-400">
+              Métriques agrégées — Instagram &amp; LinkedIn.
+            </p>
+          </div>
+          <DateRangePicker value={dateRange} onChange={setDateRange} />
         </div>
 
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
-          <StatCard label="Impressions" value={analyticsStats.impressions} trend="up" trendLabel="+12%" />
-          <StatCard label="Clics" value={analyticsStats.clicks} trend="up" trendLabel="+5%" />
-          <StatCard label="Conversion" value={analyticsStats.conversionRate} trend="neutral" trendLabel="stable" />
-          <StatCard label="Nouveaux abonnés" value={analyticsStats.newFollowers} trend="up" trendLabel="ce mois" />
-        </div>
+        <KpiGrid kpis={kpis} />
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <ChartPlaceholder title="Impressions — 30 derniers jours" data={impressionsData} />
-          <ChartPlaceholder title="Répartition par type de contenu" data={contentTypeData.map((d) => d.value)} />
+          <ImpressionsChart data={impressionsSeries} />
+          <SubscriberGrowthChart data={subscriberSeries} />
         </div>
+
+        <EngagementChart data={engagementSeries} />
+
+        <TopPostsTable posts={topPosts} />
       </div>
     </DashboardLayout>
   )
