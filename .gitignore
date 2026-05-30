@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# internal planning docs (contain local paths)
+docs/
+
+# claude code local settings
+.claude/
