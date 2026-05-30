@@ -23,7 +23,7 @@ export function StatCard({ label, value, trend, trendLabel }: StatCardProps) {
   return (
     <Card className="bg-[#1a1a1a] border-zinc-800">
       <CardContent className="pt-6">
-        <p className="text-sm text-zinc-400 mb-1">{label}</p>
+        <p className="text-xs font-medium text-zinc-400 mb-1">{label}</p>
         <p className="text-2xl font-semibold text-white">{value}</p>
         {config && TrendIcon && trendLabel && (
           <div className={cn("flex items-center gap-1 mt-2 text-xs", config.className)}>

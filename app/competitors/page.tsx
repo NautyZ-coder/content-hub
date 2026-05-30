@@ -15,7 +15,7 @@ export default function CompetitorsPage() {
     <DashboardLayout title="Competitor Tracker">
       <div className="space-y-6">
         <div>
-          <h2 className="text-xl font-semibold text-white mb-1">Suivi concurrents</h2>
+          <h2 className="text-lg font-semibold text-white mb-1">Suivi concurrents</h2>
           <p className="text-sm text-zinc-400">Surveille les performances de tes concurrents Instagram.</p>
         </div>
 

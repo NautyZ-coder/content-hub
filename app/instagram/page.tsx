@@ -9,7 +9,7 @@ export default function InstagramPage() {
     <DashboardLayout title="Instagram Manager">
       <div className="space-y-6">
         <div>
-          <h2 className="text-xl font-semibold text-white mb-1">Vue d&apos;ensemble</h2>
+          <h2 className="text-lg font-semibold text-white mb-1">Vue d&apos;ensemble</h2>
           <p className="text-sm text-zinc-400">
             Planification, stats et contenu de ton compte Instagram.
           </p>
@@ -33,7 +33,7 @@ export default function InstagramPage() {
                   <div className="w-10 h-10 rounded bg-indigo-900/40 shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm text-zinc-200 truncate">{post.caption}</p>
-                    <p className="text-xs text-zinc-500 mt-0.5">{post.date}</p>
+                    <p className="text-xs text-zinc-400 mt-0.5">{post.date}</p>
                   </div>
                   <div className="text-right shrink-0">
                     <p className="text-xs text-zinc-400">❤ {post.likes}</p>
@@ -54,7 +54,7 @@ export default function InstagramPage() {
                   <div className="w-10 h-10 rounded bg-violet-900/40 shrink-0" />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm text-zinc-200 truncate">{post.caption}</p>
-                    <p className="text-xs text-zinc-500 mt-0.5">{post.scheduledFor}</p>
+                    <p className="text-xs text-zinc-400 mt-0.5">{post.scheduledFor}</p>
                   </div>
                   <Badge variant="outline" className="text-violet-400 border-violet-800 shrink-0">
                     Planifié

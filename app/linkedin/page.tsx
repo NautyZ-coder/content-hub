@@ -44,7 +44,7 @@ export default function LinkedInPage() {
       <div className="flex flex-col h-full gap-4 overflow-hidden">
         <div className="flex items-center justify-between shrink-0">
           <div>
-            <h2 className="text-xl font-semibold text-white mb-1">Content Board</h2>
+            <h2 className="text-lg font-semibold text-white mb-1">Content Board</h2>
             <p className="text-sm text-zinc-400">
               Gère et planifie tes posts LinkedIn.
             </p>

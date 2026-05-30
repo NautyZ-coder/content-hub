@@ -53,7 +53,7 @@ export function DayPanel({ day, month, year, posts, onClose }: DayPanelProps) {
 
       <div className="flex-1 overflow-y-auto p-3 space-y-3">
         {posts.length === 0 && (
-          <p className="text-xs text-zinc-600 text-center py-6">Aucun post ce jour</p>
+          <p className="text-xs text-zinc-500 text-center py-6">Aucun post ce jour</p>
         )}
         {posts.map((post) => (
           <div key={post.id} className="bg-zinc-900 border border-zinc-800 rounded-lg p-3 space-y-2">

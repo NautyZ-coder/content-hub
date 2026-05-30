@@ -18,24 +18,24 @@ export function TopPostsTable({ posts }: TopPostsTableProps) {
   return (
     <div className="bg-[#1a1a1a] border border-zinc-800 rounded-lg overflow-hidden">
       <div className="px-4 py-3 border-b border-zinc-800">
-        <p className="text-sm font-medium text-zinc-200">Top posts</p>
+        <p className="text-sm font-medium text-white">Top posts</p>
         <p className="text-xs text-zinc-500 mt-0.5">Classés par impressions sur la période</p>
       </div>
 
       {posts.length === 0 ? (
-        <p className="text-xs text-zinc-600 text-center py-10">
+        <p className="text-xs text-zinc-500 text-center py-10">
           Aucun post sur cette période
         </p>
       ) : (
         <table className="w-full">
           <thead>
             <tr className="border-b border-zinc-800">
-              <th className="text-left text-xs text-zinc-500 font-medium px-4 py-2.5 w-8">#</th>
-              <th className="text-left text-xs text-zinc-500 font-medium px-4 py-2.5 w-28">Plateforme</th>
-              <th className="text-left text-xs text-zinc-500 font-medium px-4 py-2.5">Contenu</th>
-              <th className="text-right text-xs text-zinc-500 font-medium px-4 py-2.5">Imp.</th>
-              <th className="text-right text-xs text-zinc-500 font-medium px-4 py-2.5">❤</th>
-              <th className="text-right text-xs text-zinc-500 font-medium px-4 py-2.5">Eng%</th>
+              <th className="text-left text-xs text-zinc-400 font-medium px-4 py-2.5 w-8">#</th>
+              <th className="text-left text-xs text-zinc-400 font-medium px-4 py-2.5 w-28">Plateforme</th>
+              <th className="text-left text-xs text-zinc-400 font-medium px-4 py-2.5">Contenu</th>
+              <th className="text-right text-xs text-zinc-400 font-medium px-4 py-2.5">Imp.</th>
+              <th className="text-right text-xs text-zinc-400 font-medium px-4 py-2.5">❤</th>
+              <th className="text-right text-xs text-zinc-400 font-medium px-4 py-2.5">Eng%</th>
             </tr>
           </thead>
           <tbody>
@@ -53,7 +53,7 @@ export function TopPostsTable({ posts }: TopPostsTableProps) {
                     {post.platform}
                   </Badge>
                 </td>
-                <td className="px-4 py-3 text-sm text-zinc-300 max-w-xs">
+                <td className="px-4 py-3 text-sm text-zinc-200 max-w-xs">
                   <p className="line-clamp-2 leading-snug">{post.caption}</p>
                 </td>
                 <td className="px-4 py-3 text-sm text-zinc-300 text-right tabular-nums">

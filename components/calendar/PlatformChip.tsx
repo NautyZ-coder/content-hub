@@ -31,7 +31,7 @@ export function PlatformChip({ platform, status, caption }: PlatformChipProps) {
   return (
     <div
       className={cn(
-        "flex items-center gap-1 rounded border px-1 py-0.5 text-[10px] leading-none truncate",
+        "flex items-center gap-1 rounded border px-1 py-0.5 text-xs leading-none truncate",
         PLATFORM_STYLES[platform],
         STATUS_MODIFIER[status]
       )}

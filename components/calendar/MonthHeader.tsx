@@ -45,7 +45,7 @@ export function MonthHeader({
         >
           <ChevronLeft size={16} />
         </button>
-        <h2 className="text-base font-semibold text-white capitalize min-w-[140px] text-center">
+        <h2 className="text-lg font-semibold text-white capitalize min-w-[140px] text-center">
           {title}
         </h2>
         <button

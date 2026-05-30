@@ -15,7 +15,7 @@ export default function NewsPage() {
     <DashboardLayout title="News Consolidator">
       <div className="space-y-6">
         <div>
-          <h2 className="text-xl font-semibold text-white mb-1">Actualités</h2>
+          <h2 className="text-lg font-semibold text-white mb-1">Actualités</h2>
           <p className="text-sm text-zinc-400">Les dernières nouvelles sur Instagram et le marketing de contenu.</p>
         </div>
 
@@ -27,9 +27,9 @@ export default function NewsPage() {
                   <p className="text-sm font-medium text-white mb-1">{article.title}</p>
                   <p className="text-xs text-zinc-400 mb-2">{article.summary}</p>
                   <div className="flex items-center gap-2">
-                    <span className="text-xs text-zinc-500">{article.source}</span>
+                    <span className="text-xs text-zinc-400">{article.source}</span>
                     <span className="text-zinc-700">·</span>
-                    <span className="text-xs text-zinc-500">{article.date}</span>
+                    <span className="text-xs text-zinc-400">{article.date}</span>
                   </div>
                 </div>
                 <Badge variant="outline" className={tagColors[article.tag] ?? "text-zinc-400 border-zinc-700"}>

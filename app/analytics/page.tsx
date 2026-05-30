@@ -29,7 +29,7 @@ export default function AnalyticsPage() {
       <div className="space-y-6">
         <div className="flex items-start justify-between gap-4 flex-wrap">
           <div>
-            <h2 className="text-xl font-semibold text-white mb-1">Performance</h2>
+            <h2 className="text-lg font-semibold text-white mb-1">Performance</h2>
             <p className="text-sm text-zinc-400">
               Métriques agrégées — Instagram &amp; LinkedIn.
             </p>
